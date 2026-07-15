@@ -7,20 +7,58 @@
       name="description"
       content="popover, details, commandfor, dialog 등 native HTML만으로 구성하는 UI kit"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 18h32v10H16zM16 36h20v10H16z' fill='%23162033'/%3E%3C/svg%3E" />
     <title>Native HTML UI Kit</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#menus">컴포넌트 예제로 건너뛰기</a>
     <header class="site-header">
       <a class="brand" href="#top">Native HTML UI Kit</a>
-      <nav aria-label="컴포넌트">
-        <a href="#menus">Menus</a>
-        <a href="#forms">Forms</a>
-        <a href="#selectors">Selectors</a>
-        <a href="#dialogs">Dialogs</a>
-      </nav>
+      <div class="header-actions">
+        <nav aria-label="컴포넌트">
+          <a href="#menus">Menus</a>
+          <a href="#forms">Forms</a>
+          <a href="#selectors">Selectors</a>
+          <a href="#dialogs">Dialogs</a>
+        </nav>
+        <button class="header-command" commandfor="component-finder" command="show-modal">빠른 참조</button>
+      </div>
     </header>
+
+    <dialog id="component-finder" class="command-dialog" aria-labelledby="component-finder-title">
+      <div class="command-dialog-content">
+        <div class="command-dialog-heading">
+          <div>
+            <p class="eyebrow">native command</p>
+            <h2 id="component-finder-title">컴포넌트 빠른 참조</h2>
+          </div>
+          <form class="command-dialog-dismiss" method="dialog">
+            <button class="dialog-close" value="close" aria-label="빠른 참조 닫기">닫기</button>
+          </form>
+        </div>
+        <label for="component-finder-input">
+          예제 이름 찾기
+          <input id="component-finder-input" type="search" list="quick-component-options" placeholder="예: dialog" />
+        </label>
+        <datalist id="quick-component-options">
+          <option value="Popover">메뉴와 도움말</option>
+          <option value="Form validation">입력 오류와 성공 상태</option>
+          <option value="Selectors">radio, checkbox, picker</option>
+          <option value="Dialog">commandfor와 modal</option>
+        </datalist>
+        <p class="field-hint">입력창은 브라우저 datalist 제안을 사용합니다. 상단 탐색 메뉴로 해당 예제를 확인할 수 있습니다.</p>
+        <ul class="command-links" aria-label="빠른 참조 항목">
+          <li><span>01</span> Popover와 메뉴</li>
+          <li><span>02</span> 입력 검증</li>
+          <li><span>03</span> 선택 컨트롤</li>
+          <li><span>04</span> Dialog와 accordion</li>
+        </ul>
+      </div>
+    </dialog>
 
     <main id="top">
       <section class="hero">
@@ -29,6 +67,52 @@
           popover, details name, command/commandfor, dialog, form validation을 JavaScript 없이 조합하는
           한국어 UI kit 실험입니다.
         </p>
+      </section>
+
+      <section id="interaction-map" class="component-grid" aria-labelledby="interaction-map-title">
+        <div class="section-copy">
+          <p class="eyebrow">keyboard map</p>
+          <h2 id="interaction-map-title">브라우저가 넘겨주는 상호작용</h2>
+          <p>각 예제가 제공하는 초점 이동과 닫기 동작을 같은 밀도로 비교합니다.</p>
+        </div>
+        <article class="component-card matrix-card">
+          <table class="interaction-matrix">
+            <caption>주요 native UI 동작</caption>
+            <thead>
+              <tr>
+                <th scope="col">요소</th>
+                <th scope="col">키보드</th>
+                <th scope="col">확인할 상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">popover</th>
+                <td><kbd>Esc</kbd></td>
+                <td>열린 패널 닫기</td>
+              </tr>
+              <tr>
+                <th scope="row">details</th>
+                <td><kbd>Enter</kbd></td>
+                <td>요약 열기와 닫기</td>
+              </tr>
+              <tr>
+                <th scope="row">form</th>
+                <td><kbd>Tab</kbd></td>
+                <td>label과 오류 메시지</td>
+              </tr>
+              <tr>
+                <th scope="row">dialog</th>
+                <td><kbd>Esc</kbd></td>
+                <td>modal 닫기와 초점 복귀</td>
+              </tr>
+            </tbody>
+          </table>
+          <details class="matrix-note">
+            <summary>검토할 때 확인할 순서</summary>
+            <p>마우스 없이 Tab으로 진입하고, Enter와 Esc로 열고 닫은 뒤, 현재 위치를 보여주는 focus ring이 유지되는지 확인합니다.</p>
+          </details>
+        </article>
       </section>
 
       <section id="menus" class="component-grid" aria-labelledby="menus-title">
