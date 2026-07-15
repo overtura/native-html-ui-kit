@@ -43,6 +43,25 @@
   select {
     font: inherit;
   }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 20;
+    transform: translateY(-160%);
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: var(--color-primary-ink);
+    background: var(--color-primary);
+    font-size: 14px;
+    font-weight: 800;
+    transition: transform var(--motion-standard);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
 }
 
 @layer layout {
@@ -63,6 +82,14 @@
 
   .brand {
     font-weight: 900;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 14px;
   }
 
   nav {
@@ -158,6 +185,92 @@
     box-shadow: 0 10px 24px rgb(15 23 42 / 12%);
   }
 
+  .header-command,
+  .dialog-close {
+    min-height: 34px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    padding: 0 12px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .header-command:hover,
+  .dialog-close:hover {
+    color: var(--color-primary-ink);
+    background: var(--color-primary);
+  }
+
+  .command-dialog {
+    width: min(560px, calc(100vw - 32px));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-frame);
+    padding: clamp(20px, 4vw, 30px);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .command-dialog::backdrop {
+    background: rgb(15 23 42 / 42%);
+    backdrop-filter: blur(3px);
+  }
+
+  .command-dialog form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .command-dialog-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .command-dialog-heading h2 {
+    margin: 0;
+  }
+
+  .command-dialog .eyebrow {
+    margin: 0 0 6px;
+    color: var(--color-focus);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .command-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+  }
+
+  .command-links li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 48px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    list-style: none;
+  }
+
+  .command-links span {
+    color: var(--color-focus);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
   .menu {
     width: 220px;
     border: 1px solid var(--color-border);
@@ -207,6 +320,70 @@
   .stack {
     display: grid;
     gap: 14px;
+  }
+
+  .matrix-card {
+    display: grid;
+    gap: 16px;
+  }
+
+  .interaction-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .interaction-matrix caption {
+    margin-bottom: 10px;
+    color: var(--color-text);
+    text-align: left;
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .interaction-matrix th,
+  .interaction-matrix td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 11px 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .interaction-matrix thead th {
+    color: var(--color-muted);
+    font-size: 11px;
+  }
+
+  .interaction-matrix tbody th {
+    color: var(--color-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+
+  kbd {
+    display: inline-grid;
+    min-width: 28px;
+    place-items: center;
+    border: 1px solid var(--color-border-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 5px;
+    color: var(--color-text);
+    background: var(--color-surface-muted);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .matrix-note {
+    background: var(--color-surface-muted);
+  }
+
+  .matrix-note p {
+    margin: 10px 0 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .form-card button {
@@ -420,6 +597,13 @@
     gap: 12px;
   }
 
+  .header-actions {
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   nav {
     width: 100%;
     gap: 8px 14px;
@@ -441,6 +625,10 @@
   }
 
   .picker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .command-links {
     grid-template-columns: 1fr;
   }
 }
