@@ -30,13 +30,15 @@
     </header>
 
     <dialog id="component-finder" class="command-dialog" aria-labelledby="component-finder-title">
-      <form method="dialog">
+      <div class="command-dialog-content">
         <div class="command-dialog-heading">
           <div>
             <p class="eyebrow">native command</p>
             <h2 id="component-finder-title">컴포넌트 빠른 참조</h2>
           </div>
-          <button class="dialog-close" value="close" aria-label="빠른 참조 닫기">닫기</button>
+          <form class="command-dialog-dismiss" method="dialog">
+            <button class="dialog-close" value="close" aria-label="빠른 참조 닫기">닫기</button>
+          </form>
         </div>
         <label for="component-finder-input">
           예제 이름 찾기
@@ -55,7 +57,7 @@
           <li><span>03</span> 선택 컨트롤</li>
           <li><span>04</span> Dialog와 accordion</li>
         </ul>
-      </form>
+      </div>
     </dialog>
 
     <main id="top">
