@@ -22,6 +22,7 @@
         <nav aria-label="컴포넌트">
           <a href="#menus">Menus</a>
           <a href="#forms">Forms</a>
+          <a href="#files">Files</a>
           <a href="#selectors">Selectors</a>
           <a href="#dialogs">Dialogs</a>
         </nav>
@@ -211,6 +212,44 @@
           </label>
           <button type="submit">검증</button>
         </form>
+      </section>
+
+      <section id="files" class="component-grid" aria-labelledby="files-title">
+        <div class="section-copy">
+          <h2 id="files-title">File Input</h2>
+          <p>운영체제 파일 선택기와 브라우저의 선택 상태를 별도 업로드 코드 없이 사용합니다.</p>
+        </div>
+        <article class="component-card file-card">
+          <div>
+            <p class="component-kicker">local source review</p>
+            <h3>예제 파일 선택</h3>
+          </div>
+          <label class="file-field" for="source-files">
+            HTML·CSS 파일
+            <input
+              id="source-files"
+              class="file-input"
+              name="source-files"
+              type="file"
+              accept=".html,.css,text/html,text/css"
+              multiple
+              aria-describedby="source-file-hint source-file-context"
+            />
+          </label>
+          <p id="source-file-hint" class="field-hint">
+            HTML과 CSS 파일을 여러 개 선택할 수 있습니다. 선택한 파일은 이 데모 밖으로 전송되지 않습니다.
+          </p>
+          <dl id="source-file-context" class="file-context">
+            <div>
+              <dt>선택 상태</dt>
+              <dd>브라우저가 파일 이름과 선택 개수를 표시합니다.</dd>
+            </div>
+            <div>
+              <dt>키보드</dt>
+              <dd>Tab으로 이동한 뒤 Enter 또는 Space로 파일 선택기를 엽니다.</dd>
+            </div>
+          </dl>
+        </article>
       </section>
 
       <section id="selectors" class="component-grid" aria-labelledby="selectors-title">
