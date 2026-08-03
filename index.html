@@ -29,7 +29,11 @@
       </div>
     </header>
 
-    <dialog id="component-finder" class="command-dialog" aria-labelledby="component-finder-title">
+    <dialog
+      id="component-finder"
+      class="command-dialog floating-surface"
+      aria-labelledby="component-finder-title"
+    >
       <div class="command-dialog-content">
         <div class="command-dialog-heading">
           <div>
@@ -123,7 +127,7 @@
         <article class="component-card">
           <h3>Profile menu</h3>
           <button popovertarget="profile-menu">프로필 메뉴</button>
-          <div id="profile-menu" class="menu" popover>
+          <div id="profile-menu" class="menu floating-surface" popover>
             <a href="#forms">계정 설정</a>
             <a href="#dialogs">확인 dialog</a>
             <a href="#top">맨 위로</a>
@@ -174,7 +178,7 @@
             <p id="email-valid" class="validation-message validation-message-valid">
               이메일 형식이 유효합니다.
             </p>
-            <div id="email-help" class="help-popover" popover>
+            <div id="email-help" class="help-popover floating-surface" popover>
               <strong>Native validation</strong>
               <p>required와 type=email만으로 빈 값과 이메일 형식 오류를 브라우저가 처리합니다.</p>
             </div>
