@@ -204,13 +204,16 @@
     background: var(--color-primary);
   }
 
-  .command-dialog {
-    width: min(560px, calc(100vw - 32px));
+  .floating-surface {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-frame);
-    padding: clamp(20px, 4vw, 30px);
     background: var(--color-surface);
     box-shadow: var(--shadow-popover);
+  }
+
+  .command-dialog {
+    width: min(560px, calc(100vw - 32px));
+    padding: clamp(20px, 4vw, 30px);
   }
 
   .command-dialog::backdrop {
@@ -277,11 +280,7 @@
 
   .menu {
     width: 220px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-frame);
     padding: 10px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-popover);
   }
 
   .menu a {
@@ -447,11 +446,7 @@
 
   .help-popover {
     width: min(280px, calc(100vw - 32px));
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-frame);
     padding: 14px 16px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-popover);
   }
 
   .help-popover p {
