@@ -162,6 +162,13 @@
     box-shadow: var(--shadow-card);
   }
 
+  .component-flow {
+    --component-flow-gap: 14px;
+
+    display: grid;
+    gap: var(--component-flow-gap);
+  }
+
   .component-card h3,
   dialog h2 {
     margin: 0 0 14px;
@@ -320,15 +327,8 @@
     }
   }
 
-  .form-card,
-  .stack {
-    display: grid;
-    gap: 14px;
-  }
-
   .file-card {
-    display: grid;
-    gap: 18px;
+    --component-flow-gap: 18px;
   }
 
   .file-card h3 {
@@ -412,8 +412,7 @@
   }
 
   .matrix-card {
-    display: grid;
-    gap: 16px;
+    --component-flow-gap: 16px;
   }
 
   .interaction-matrix {
