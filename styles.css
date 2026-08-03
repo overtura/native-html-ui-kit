@@ -568,14 +568,78 @@
   }
 
   details {
+    overflow: clip;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-frame);
     padding: 14px 16px;
+    background-color: var(--color-surface);
+    transition:
+      border-color var(--motion-standard),
+      background-color var(--motion-standard),
+      box-shadow var(--motion-standard);
+  }
+
+  details:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  details[open] {
+    border-color: color-mix(in srgb, var(--color-focus) 32%, var(--color-border));
+    background-color: color-mix(in srgb, var(--color-surface-selected) 42%, var(--color-surface));
+    box-shadow: inset 3px 0 0 var(--color-focus);
   }
 
   summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 12px;
+    min-height: 24px;
     cursor: pointer;
     font-weight: 800;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background:
+      linear-gradient(currentcolor 0 0) center / 8px 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 8px no-repeat,
+      var(--color-surface-muted);
+    color: var(--color-muted);
+    content: '';
+    transition:
+      color var(--motion-standard),
+      background var(--motion-standard),
+      transform var(--motion-standard);
+  }
+
+  summary:hover::after {
+    color: var(--color-focus);
+  }
+
+  details[open] summary::after {
+    border-color: var(--color-focus);
+    background:
+      linear-gradient(currentcolor 0 0) center / 8px 2px no-repeat,
+      var(--color-focus);
+    color: var(--color-primary-ink);
+    transform: rotate(180deg);
+  }
+
+  details > p {
+    margin-bottom: 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: 14px;
+    color: var(--color-muted);
+    line-height: 1.6;
   }
 
   dialog {
