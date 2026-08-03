@@ -315,10 +315,15 @@
         </article>
       </section>
 
-      <dialog id="confirm-dialog">
+      <dialog
+        id="confirm-dialog"
+        class="native-dialog floating-surface"
+        aria-labelledby="confirm-dialog-title"
+        aria-describedby="confirm-dialog-description"
+      >
         <form method="dialog">
-          <h2>네이티브 dialog</h2>
-          <p>이 예제는 commandfor 지원 브라우저에서 JavaScript 없이 열립니다.</p>
+          <h2 id="confirm-dialog-title">네이티브 dialog</h2>
+          <p id="confirm-dialog-description">이 예제는 commandfor 지원 브라우저에서 JavaScript 없이 열립니다.</p>
           <button value="close">닫기</button>
         </form>
       </dialog>
